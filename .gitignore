@@ -7,6 +7,9 @@
 *.cmx
 *.cmxs
 *.cmxa
+.venv/
+venv/
+.env/
 
 # Files containing detailed information about the compilation (generated
 # by `ocamlc`/`ocamlopt` when invoked using the option `-bin-annot`).

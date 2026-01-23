@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Scraper Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0d0d12;
+            color: #e2e8f0;
+        }
+        .glow-border {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        .glow-text {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+        }
+        .custom-gradient {
+            background: linear-gradient(135deg, #1e1e26 0%, #0d0d12 100%);
+        }
+        .result-card:hover {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-10 font-sans">
+
+    <div class="max-w-5xl mx-auto text-center mb-10">
+        <h1 class="text-4xl font-bold glow-text text-blue-400 mb-2">Web Scraper Assistant</h1>
+        <p class="text-gray-400">Input URL dan Target Kata untuk memulai Ekstraksi Data</p>
+    </div>
+
+    <form action="/process" method="POST">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-1 custom-gradient p-6 rounded-2xl glow-border">
+            <h2 class="text-xl font-semibold mb-6 text-blue-300">Konfigurasi</h2>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Kata yang Dicari</label>
+                    <input type="text" placeholder="Contoh: Machine Learning" 
+                        class="w-full bg-[#16161d] border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 transition-all" name="search">
+                </div>
+
+                <button class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg shadow-lg shadow-blue-900/50 transition-all active:scale-95">
+                    Mulai Scraping
+                </button>
+            </div>
+    </form>
+
+            <div class="mt-10 p-4 bg-blue-900/20 rounded-xl border border-blue-500/30 text-center">
+                <span class="block text-sm text-gray-400">Total Kata Ditemukan</span>
+                <span id="total-result" class="text-3xl font-bold text-blue-400">{{kata_ditemuka}}</span>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-4">
+            <h2 class="text-xl font-semibold text-purple-400 flex items-center gap-2">
+                <span class="w-3 h-3 bg-purple-500 rounded-full animate-pulse"></span>
+                Scraping Result
+            </h2>
+
+            <div class="h-[500px] overflow-y-auto pr-2 space-y-3 custom-scrollbar">
+            
+               {% for text in hasil %}
+                <div class="result-card bg-[#1a1a24] p-4 rounded-xl border border-gray-800">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-mono text-purple-400">Tag: &lt;h1&gt;</span>
+                        <span class="text-[10px] text-gray-500 italic">2 menit yang lalu</span>
+                    </div>
+                    <p class="text-gray-300">{{text}}</p>
+                </div>
+               {% endfor %}
+
+                </div>
+        </div>
+
+    </div>
+
+    <div class="max-w-5xl mx-auto mt-12 pt-6 border-t border-gray-800 text-center text-xs text-gray-500">
+        System Status: <span class="text-green-500">Ready</span> | Engine: Selenium WebDriver v4
+    </div>
+
+</body>
+</html>
